@@ -19,6 +19,7 @@ import io.github.thebusybiscuit.slimefun4.implementation.operations.CraftingOper
 import io.github.thebusybiscuit.slimefun4.libraries.dough.items.CustomItemStack;
 import me.mrCookieSlime.Slimefun.Objects.SlimefunItem.abstractItems.MachineRecipe;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu;
+import me.profelements.dynatech.utils.SpeedHook;
 
 public abstract class AbstractMachine extends AbstractTickingContainer implements MachineProcessHolder<CraftingOperation>, RecipeDisplayItem {
         
@@ -93,7 +94,8 @@ public abstract class AbstractMachine extends AbstractTickingContainer implement
             MachineRecipe next = findNextRecipe(menu);
 
             if (next != null) {
-                currentOp = new CraftingOperation(next);
+                // the duration follows machine-speed.yml of the Slimefun fork
+                currentOp = new CraftingOperation(next.getInput(), next.getOutput(), speedTicks(next.getTicks()));
                 processor.startOperation(b, currentOp);
 
                 processor.updateProgressBar(menu, getProgressSlot(), currentOp);
@@ -103,5 +105,17 @@ public abstract class AbstractMachine extends AbstractTickingContainer implement
 
     protected int getProgressSlot() {
         return 22; 
+    }
+
+    /**
+     * The id used for machine-speed.yml, compressed machines use the id of their original machine.
+     */
+    @Nonnull
+    public String getSpeedId() {
+        return getId();
+    }
+
+    protected int speedTicks(int baseTicks) {
+        return SpeedHook.ticks(getSpeedId(), baseTicks);
     }
 }

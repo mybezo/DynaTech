@@ -159,10 +159,13 @@ public final class CompressedSetup {
             if (capacity == null) {
                 return null;
             }
-            return new MineralizedApiary(group, item, RecipeType.COMPRESSOR, recipe, base.getMaterial(), multiplier)
+            AbstractElectricMachine apiary = new MineralizedApiary(
+                            group, item, RecipeType.COMPRESSOR, recipe, base.getMaterial(), multiplier)
                     .setCapacity(capacity)
                     .setConsumption(base.getEnergyConsumption())
                     .setProcessingSpeed(base.getSpeed());
+            // the speed (machine-speed.yml) is the one of the original apiary
+            return apiary.setSpeedId(base.getSpeedId());
         }));
     }
 

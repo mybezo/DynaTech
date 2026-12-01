@@ -14,6 +14,7 @@ import org.bukkit.inventory.ItemStack;
 
 import com.google.common.base.Preconditions;
 
+import io.github.thebusybiscuit.slimefun4.api.SlimefunAddon;
 import io.github.thebusybiscuit.slimefun4.api.items.ItemGroup;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
@@ -24,6 +25,7 @@ import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils;
 import io.github.thebusybiscuit.slimefun4.utils.itemstack.ItemStackWrapper;
 import me.mrCookieSlime.Slimefun.Objects.SlimefunItem.abstractItems.MachineRecipe;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu;
+import me.profelements.dynatech.utils.SpeedHook;
 
 public abstract class AbstractElectricMachine extends AbstractMachine implements EnergyNetComponent {
 
@@ -32,6 +34,7 @@ public abstract class AbstractElectricMachine extends AbstractMachine implements
     private int energyConsumedPerTick = -1;
     private int energyCapacity = -1;
     private int processingSpeed = -1; 
+    private String speedId;
 
     protected AbstractElectricMachine(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe) {
         super(itemGroup, item, recipeType, recipe); 
@@ -66,6 +69,31 @@ public abstract class AbstractElectricMachine extends AbstractMachine implements
 
     public int getSpeed() {
         return processingSpeed;
+    }
+
+    /**
+     * Compressed machines use the speed of their original machine.
+     */
+    public AbstractElectricMachine setSpeedId(@Nonnull String speedId) {
+        this.speedId = speedId;
+        return this;
+    }
+
+    @Nonnull
+    @Override
+    public String getSpeedId() {
+        return speedId != null ? speedId : super.getSpeedId();
+    }
+
+    @Override
+    public void register(@Nonnull SlimefunAddon addon) {
+        super.register(addon);
+
+        // compressed machines follow their original machine and are not listed on their own
+        // (done here: several machines override postRegister() without calling super)
+        if (getSpeedId().equals(getId())) {
+            SpeedHook.register(getId());
+        }
     }
 
 
@@ -118,7 +146,8 @@ public abstract class AbstractElectricMachine extends AbstractMachine implements
         if (isChargeable()) {
             int charge = getCharge(l); 
 
-             int consumption = getEnergyConsumption(l);
+             // the energy per tick follows the speed of machine-speed.yml, so the energy per item stays the same
+             int consumption = SpeedHook.scaleEnergy(getSpeedId(), getEnergyConsumption(l), getCapacity());
              if (charge < consumption) {
                 return false;
              }

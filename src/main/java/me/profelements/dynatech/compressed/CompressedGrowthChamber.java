@@ -90,6 +90,13 @@ public class CompressedGrowthChamber extends AbstractElectricMachine implements 
         return base.getMachineRecipes();
     }
 
+    // the speed (machine-speed.yml) is the one of the original chamber
+    @Nonnull
+    @Override
+    public String getSpeedId() {
+        return base.getSpeedId();
+    }
+
     @Nullable
     @Override
     public MachineRecipe findNextRecipe(BlockMenu menu) {
