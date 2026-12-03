@@ -24,12 +24,20 @@
 | --- | --- |
 | Server | Paper (or a fork of it) for **Minecraft 26.1 or later**. Built against 26.3. |
 | Java | **25** or later |
-| [Slimefun (SlimefunGuguProject edition)](https://github.com/SlimefunGuguProject/Slimefun4) | A build that supports your Minecraft version. For 26.3, use the latest dev build. |
+| [Slimefun (mybezo Slimefun edition)](https://github.com/mybezo/Slimefun4-Gugu) | A build that supports your Minecraft version. For 26.3, use the [latest build](https://github.com/mybezo/Slimefun4-Gugu/releases/tag/exp). |
 
 **Optional integrations:** [ExoticGarden](https://github.com/SlimefunGuguProject/ExoticGarden), [InfinityExpansion](https://github.com/SlimefunGuguProject/InfinityExpansion) or [InfinityExpansion2](https://github.com/mybezo/InfinityExpansion2), [Gastronomicon](https://github.com/SchnTgaiSpock/Gastronomicon)
 
 > [!IMPORTANT]
 > This version only runs on Minecraft 26.x. Servers on 1.19 to 1.21 need an older build of DynaTech.
+
+## Machine speed
+
+The speed of the machines is set by the [mybezo Slimefun edition](https://github.com/mybezo/Slimefun4-Gugu), not by DynaTech: edit `plugins/Slimefun/machine-speed.yml` or use
+`/sf tick speed <machine id> <multiplier>` (`1` = default, `2` = twice as fast). It applies to the Growth Chambers
+(all tiers), the Mineralized Apiary, the Material Hive, the Seed Plucker and the Bandaid Manager, and the compressed
+chambers use the speed of their original chamber. The energy per tick follows the speed, so the energy per product stays
+the same, and no item is changed. On a Slimefun without this feature the machines run at their normal speed.
 
 ## Download
 
